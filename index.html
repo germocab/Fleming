@@ -6235,6 +6235,10 @@ html.fm-booting #fm-boot { display: flex; }
     padding: 3px 9px; border-radius: 22px; flex-shrink: 0; white-space: nowrap;
   }
 
+  /* v2.0.5.5: los colores de acento van en un carrusel horizontal (no caben todos en pantallas angostas) */
+  .accent-swatch-row { display: flex; gap: 18px; align-items: center; padding: 0.6rem 1rem 1.1rem; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scroll-padding: 0 1rem; -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .accent-swatch-row::-webkit-scrollbar { display: none; }
+  .accent-swatch-row .accent-swatch { flex: 0 0 auto; scroll-snap-align: center; margin: 2px 0; }
   /* ── Modo Experimentos: accent color swatches ── */
   .accent-swatch {
     width: 36px; height: 36px; border-radius: 50%; border: 3px solid transparent;
@@ -12763,7 +12767,7 @@ html[data-animations="reduced"] .hc-inner { animation: none; }
           
           <span style="font-size:0.72rem;font-weight:600;color:var(--text3);letter-spacing:0.06em;text-transform:uppercase" data-i18n="exp.coloracento">Color de acento</span>
         </div>
-        <div style="padding:0.4rem 1rem 1rem;display:flex;gap:14px;align-items:center">
+        <div class="accent-swatch-row" id="accent-swatch-row">
           <button class="accent-swatch sw-ink" id="accent-sw-ink" onclick="setAccentColor('ink')" style="--sw:#050407" title="Ink"></button>
           <button class="accent-swatch" id="accent-sw-blue"   onclick="setAccentColor('blue')"   style="--sw:#007AFF" title="Sky"></button>
           <button class="accent-swatch" id="accent-sw-green"  onclick="setAccentColor('green')"  style="--sw:#30c97a" title="Forest"></button>
@@ -32505,6 +32509,7 @@ function updateAccentSwatchesUI() {
   ['ink','blue','green','pink','yellow','purple','terracotta'].forEach(name => {
     document.getElementById('accent-sw-' + name)?.classList.toggle('active', name === active);
   });
+  try { const _a = document.getElementById('accent-sw-' + active), _r = document.getElementById('accent-swatch-row'); if (_a && _r && _r.clientWidth) _r.scrollLeft = Math.max(0, _a.offsetLeft - (_r.clientWidth - _a.offsetWidth) / 2); } catch (e) {}
 }
 
 // v1.51.0.15-alpha: el toggle "Ajustar el fondo al color de acento" fue retirado. El fondo ya no se tiñe con el
