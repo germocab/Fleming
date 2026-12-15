@@ -33741,9 +33741,9 @@ let _monitorActiveTab = 'np';
 function switchMonitorTab(tab) {
   _monitorActiveTab = tab;
   document.querySelectorAll('.monitor-subtab').forEach(b => b.classList.toggle('active', b.dataset.msub === tab));
-  document.querySelectorAll('.monitor-pane').forEach(p => p.style.display = 'none');
+  document.querySelectorAll('.monitor-pane').forEach(p => { p.style.display = 'none'; p.classList.remove('active'); });
   const pane = document.getElementById('monitor-pane-' + tab);
-  if (pane) pane.style.display = '';
+  if (pane) { pane.classList.add('active'); pane.style.display = 'block'; } // v2.0.30: .monitor-pane es display:none salvo .active
   if (tab === 'np') renderMonitorSugerencias('np');
   if (tab === 'plataforma') renderMonitorSugerencias('plataforma');
   if (tab === 'reportes') renderMonitorReportes();
